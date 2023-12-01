@@ -53,7 +53,7 @@ async function exportInit() {
     const data = ExportMD.turndown(updatedContent);
 
     //! --------------- Check if file already exists -------------- */
-    let { id, filename } = getName();
+    let { id, filename } = getFileName();
     let filePath = `notes/${id}.md`;
 
     // Debug: Log the initial file path
@@ -216,18 +216,6 @@ async function exportInit() {
     }
   }
 
-  function formatDateTime() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-    const formattedDateTime = `${year}_${month}_${day}-${hours}${minutes}${seconds}`;
-    return formattedDateTime;
-  }
-
   // function sanitizeFilename(filename) {
   //     if (!filename || filename === '') return '';
 
@@ -327,11 +315,19 @@ async function exportInit() {
     }[type];
   }
 
-  function generateFileName() {
+  function formatDateTime() {
     const now = new Date();
     const year = now.getFullYear();
     const month = (now.getMonth() + 1).toString().padStart(2, '0');
     const day = now.getDate().toString().padStart(2, '0');
+    const dateString = `${year}-${month}-${day}`; // e.g. "2021-09-10"
+    return dateString;
+  }
+
+
+  function generateFileName() {
+    const dateString = formatDateTime(); // e.g. "2021-09-10"
+
     const dateString = `${year}-${month}-${day}`;
 
     // Get the page title and date for the file name.
@@ -345,7 +341,8 @@ async function exportInit() {
       pageTitle = pageTitle.slice(1);
     }
 
-    let fileName = `${pageTitle}-${dateString}`;
+    // let fileName = `${pageTitle}-${dateString}`;
+    let fileName = `${dateString}-${pageTitle}`; // e.g. "2021-09-10-My-Page-Title"
 
     // Replace any occurrence of one or more dashes with a single dash
     fileName = fileName.replace(/-+/g, '-');
@@ -356,7 +353,7 @@ async function exportInit() {
     return fileName;
   }
 
-  function getName() {
+  function getFileName() {
     // const name = document.querySelector('nav .overflow-y-auto a.hover\\:bg-gray-800')?.innerText?.trim() || '';
     const name = generateFileName();
 
