@@ -201,7 +201,7 @@ pub fn init() -> Menu {
       .add_item(CustomMenuItem::new("update_log", "Update Log"))
       .add_item(CustomMenuItem::new("report_bug", "Report Bug"))
       .add_item(
-        CustomMenuItem::new("dev_tools", "Toggle Developer Tools").accelerator("CmdOrCtrl+Shift+I"),
+        CustomMenuItem::new("dev_tools", "Toggle Developer Tools").accelerator("CmdOrCtrl+I"),
       ),
   );
 
