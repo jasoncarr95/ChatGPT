@@ -77,13 +77,7 @@ async function exportInit() {
       console.log(`New file path: ${filePath}`);
     }
 
-    // if (fileExists) {
-    //   const overwrite = confirm(`A file named ${filename}.md already exists. Do you want to overwrite it?`);
-    //   if (!overwrite) return;
-    // } else {
-    //   const create = confirm(`Do you want to create a file named ${filename}.md?`);
-    //   if (!create) return;
-    // } // end if
+    // TODO - Check if file exists before saving
 
     try {
       await invoke('save_file', { name: filePath, content: data });
@@ -242,14 +236,41 @@ async function exportInit() {
     return dateString;
   }
 
+  function getGptModel() {
+    // Get the model type element
+    const modelTypeElement = document.querySelector('.sticky.top-0 [type="button"]');
+
+    // Get the model type
+    const modelType = modelTypeElement?.textContent;
+
+    const gptModel = {
+      isCustomGPT: false,
+      model: modelType, // "ChatGPT 4" | "ChatGPT 3.5" | "My custom GPT"
+    };
+
+    // If model is not "ChatGPT 4" or "ChatGPT 3.5", then it is a custom model
+    if (modelType !== 'ChatGPT 4' && modelType !== 'ChatGPT 3.5') {
+      gptModel.isCustomGPT = true;
+    }
+
+    return gptModel;
+  }
 
   function generateFileName() {
     const dateString = formatDateTime(); // e.g. "2021-09-10"
-
-    const dateString = `${year}-${month}-${day}`;
+    const gptModel = getGptModel();
 
     // Get the page title and date for the file name.
     let pageTitle = document.title;
+
+    // If the model is a custom model, then the `document.title` will only show the model's name
+    // e.g. "My custom GPT"
+    // In this case, we have to get the title from the selected conversation instead
+    // TODO - If Custom GPT, get the title from the selected conversation
+    const selectedConversation = document.querySelector('.bg-token-surface-primary');
+    if (gptModel.isCustomGPT && selectedConversation) {
+      pageTitle = selectedConversation.textContent;
+    }
 
     // remove special characters and spaces from the page title
     pageTitle = pageTitle.replace(/[^a-zA-Z0-9-]/g, '-');
