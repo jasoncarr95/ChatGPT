@@ -7,11 +7,8 @@
 
 async function exportInit() {
   const SELECTOR = 'main div.group';
-  const USER_INPUT_SELECTOR = 'div.empty\\:hidden';
-  const Format = {
-    PNG: 'png',
-    PDF: 'pdf',
-  };
+  const USER_INPUT_SELECTOR =
+    'div.div.relative.flex.w-\\[calc\\(100\\%-50px\\)\\].flex-col.gizmo\\:w-full.lg\\:w-\\[calc\\(100\\%-115px\\)\\].gizmo\\:text-gizmo-gray-600.gizmo\\:dark\\:text-gray-300';
 
   function processNode(node, replaceInUserInput = false) {
     let j = node.cloneNode(true);
@@ -168,13 +165,13 @@ async function exportInit() {
 
   function btnInit() {
     const intervalId = setInterval(function () {
-      const navActionArea = document.querySelector('nav .border-t > div');
+      const navActionArea = document.querySelector('nav .flex.flex-col.pt-2');
       const addArea = document.querySelector('#chatgpt-nav-action-area');
       if (!navActionArea || addArea) return;
       const cloneNode = document.createElement('div');
       cloneNode.id = 'chatgpt-nav-action-area';
       cloneNode.classList = `${navActionArea.className} border-b border-white/20 mb-2 pb-2`;
-
+      cloneNode.style.flexDirection = 'row'; // Override flex-direction
       cloneNode.appendChild(addBtn('md'));
       cloneNode.appendChild(addBtn('refresh'));
       navActionArea.parentNode.insertBefore(cloneNode, navActionArea);
