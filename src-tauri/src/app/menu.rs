@@ -151,7 +151,6 @@ pub fn init() -> Menu {
         .into(),
       CustomMenuItem::new("clear_conf", "Clear Config").into(),
       MenuItem::Separator.into(),
-      CustomMenuItem::new("nofwl", "NoFWL Desktop Application").into(),
     ]),
   );
 
@@ -253,7 +252,6 @@ pub fn menu_handler(event: WindowMenuEvent<tauri::Wry>) {
       conf::APP_WEBSITE.into(),
       None,
     ),
-    "nofwl" => open(&app, conf::NOFWL_APP),
     "popup_search" => {
       let app_conf = AppConf::read();
       let popup_search = !app_conf.popup_search;
