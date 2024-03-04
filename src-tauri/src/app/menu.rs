@@ -15,6 +15,10 @@ use tauri::AboutMetadata;
 // --- Menu
 pub fn init() -> Menu {
   let app_conf = AppConf::read();
+
+  /* ----------------------------------------------------------- */
+  /*               MAIN WINDOW eg. `ChatGPT-Yason`               */
+  /* ----------------------------------------------------------- */
   let name = "ChatGPT";
   let app_menu = Submenu::new(
     name,
@@ -80,6 +84,8 @@ pub fn init() -> Menu {
   };
 
   let auto_update = app_conf.get_auto_update();
+
+  /* ----------------------- PREFERENCES ----------------------- */
   let preferences_menu = Submenu::new(
     "Preferences",
     Menu::with_items([
@@ -145,13 +151,11 @@ pub fn init() -> Menu {
         .into(),
       CustomMenuItem::new("clear_conf", "Clear Config").into(),
       MenuItem::Separator.into(),
-      CustomMenuItem::new("chatgpt_sponsors", "ChatGPT Sponsors").into(),
-      MenuItem::Separator.into(),
       CustomMenuItem::new("nofwl", "NoFWL Desktop Application").into(),
-      CustomMenuItem::new("sponsor", "Sponsor Author").into(),
     ]),
   );
 
+  /* --------------------------- EDIT -------------------------- */
   let edit_menu = Submenu::new(
     "Edit",
     Menu::new()
@@ -164,6 +168,7 @@ pub fn init() -> Menu {
       .add_native_item(MenuItem::SelectAll),
   );
 
+  /* --------------------------- VIEW -------------------------- */
   let view_menu = Submenu::new(
     "View",
     Menu::new()
@@ -184,6 +189,7 @@ pub fn init() -> Menu {
       .add_item(CustomMenuItem::new("reload", "Refresh the Screen").accelerator("CmdOrCtrl+R")),
   );
 
+  /* -------------------------- WINDOW ------------------------- */
   let window_menu = Submenu::new(
     "Window",
     Menu::new()
@@ -194,6 +200,7 @@ pub fn init() -> Menu {
       .add_native_item(MenuItem::Zoom),
   );
 
+  /* --------------------------- HELP -------------------------- */
   let help_menu = Submenu::new(
     "Help",
     Menu::new()
@@ -231,9 +238,9 @@ pub fn menu_handler(event: WindowMenuEvent<tauri::Wry>) {
         format!("Version {}", tauri_conf.package.version.unwrap()),
       );
     }
-    "check_update" => {
-      utils::run_check_update(app, false, None);
-    }
+    // "check_update" => {
+    //   utils::run_check_update(app, false, None);
+    // }
     // Preferences
     "control_center" => window::cmd::control_window(app, "control".into()),
     "restart" => tauri::api::process::restart(&app.env()),
@@ -247,14 +254,6 @@ pub fn menu_handler(event: WindowMenuEvent<tauri::Wry>) {
       None,
     ),
     "nofwl" => open(&app, conf::NOFWL_APP),
-    "chatgpt_sponsors" => window::cmd::wa_window(
-      app,
-      "chatgpt_sponsors".into(),
-      "Sponsors".into(),
-      conf::APP_SPONSORS.into(),
-      None,
-    ),
-    "sponsor" => window::sponsor_window(app),
     "popup_search" => {
       let app_conf = AppConf::read();
       let popup_search = !app_conf.popup_search;
